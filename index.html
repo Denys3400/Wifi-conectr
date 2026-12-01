@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Підключення до Wi-Fi</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  padding: 22px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #eef7ff; background:
+  radial-gradient(circle at 15% 10%, #123d66 0, transparent 38%),
+  radial-gradient(circle at 90% 90%, #064b61 0, transparent 35%), #071426;
+}
+.card {
+  width: min(100%, 440px); padding: 28px 22px; border: 1px solid #28506d;
+  border-radius: 28px; background: rgba(10, 29, 49, .94);
+  box-shadow: 0 24px 80px #0008; text-align: center;
+}
+.wifi { font-size: 54px; margin-bottom: 8px; }
+h1 { margin: 0 0 8px; font-size: 27px; }
+.sub { color: #a9c5da; margin: 0 0 22px; line-height: 1.5; }
+.network {
+  padding: 15px; margin: 18px 0; border-radius: 16px;
+  background: #102d49; border: 1px solid #285575;
+}
+.network small { display: block; color: #9ebbd0; margin-bottom: 5px; }
+.network strong { font-size: 21px; letter-spacing: .4px; overflow-wrap: anywhere; }
+button {
+  width: 100%; border: 0; border-radius: 15px; padding: 16px 14px;
+  font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 10px;
+}
+.primary { color: #041525; background: linear-gradient(100deg, #51e0ee, #69aaff); }
+.secondary { color: #dff5ff; background: #173b5a; border: 1px solid #376583; }
+#qrArea { display: none; margin-top: 20px; padding: 18px; border-radius: 18px; background: white; color: #102033; }
+#qrArea img { width: min(100%, 260px); height: auto; display: block; margin: 0 auto 12px; }
+#qrArea p { margin: 7px 0; line-height: 1.4; }
+.steps { text-align: left; color: #c2d8e8; font-size: 14px; line-height: 1.55; margin-top: 18px; }
+.warn { color: #ffd78a; font-size: 12px; line-height: 1.45; margin: 20px 2px 0; }
+#status { min-height: 22px; color: #9fd9ff; font-size: 13px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="wifi" aria-hidden="true">📶</div>
+  <h1>Підключення до Wi-Fi</h1>
+  <p class="sub">Підключись до домашньої мережі за допомогою QR-коду.</p>
+  <section class="network">
+    <small>НАЗВА МЕРЕЖІ</small>
+    <strong>MERCUSYS_10AO</strong>
+  </section>
+  <button class="primary" id="showBtn">ПІДКЛЮЧИТИСЯ ДО WI-FI</button>
+  <div id="qrArea">
+    <img alt="QR-код для підключення до Wi-Fi" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACaUlEQVR4nO2bTYrbQBBGX0UCL9uQA/gorZvlTLmBfBQfICAtDS2+LLpbkplMzBCNxgpVCyGjt/igqO76s4mP2PXbh3Bw3nnnnXfeeeff461YCzCt3mCs37od9Ti/MR8lSQPA2ELU3WA8yToaSZIe+c/W4/zG/Fgi1OwiAY2sC3cDoIbznnqc/yx+NON6nozr4tWv1OP8v/B/cCHAeMoHsu2tx/nP4YOkPr82gnA368bifElpbz3Ob8pfzczsDMQBiLfT3Neacvq8rx7nN+JziK6blOFuYpzqg8cG5qvpd/6J5eInDgA0Uh8S6oNEfPwgSepfTb/zf7c5flML4ZcBJ8HYJjF+T0CTLP48m/bR4/y2PEvzQn1OrSQICeLQ1A9BHr/H5Cl+A4hK5PNZw3wg04ioVFpc7t+D8fX+VelaEYdaEMX54ffvYfnZv6kewwPUcriZT+o5zl9Nv/NPrPiturF4Gsg3cXbt4PF7UL74d4laDbVIktLsfc+vDs2bXRLEm5nZeTL7cWsxs5OsYzJg8vnvMfm5v9E8JFk1apdyyeP38PzV2pJL9Xl1o4U4TLZUwq+t3/n3+ZCAcDeul4R140lLaQSAdbvqcX4bfnU+lyQr17qloVEpz58Pytf8uVqJ5EcnR6+Pjs0v+5OlPsr3b540fIEe5zfmYy2CrRvNICQsl0YhUe7kPfU4vxG/nv8uA6P5Ji6Q9zf+Hz5IZhdJfbhbTbK8v3FQ/s3+ZOynFphalSXKqYWxxef7h+RX88Gl9fzw0/tXR+ZX+xuU+W+z2qhbdjrcv4fkTc+Zlfn/u5133nnnnXd+A/43MML6TivaWIQAAAAASUVORK5CYII=">
+    <p><strong>Відскануй QR-код камерою</strong></p>
+    <p>Потім натисни «Підключитися» у повідомленні телефона.</p>
+  </div>
+  <button class="secondary" id="settingsBtn">ВІДКРИТИ НАЛАШТУВАННЯ WI-FI</button>
+  <div id="status" role="status"></div>
+  <div class="steps">
+    <strong>Як підключитися:</strong>
+    <ol>
+      <li>Натисни «Підключитися до Wi-Fi».</li>
+      <li>Відскануй QR-код іншим телефоном.</li>
+      <li>Підтвердь підключення на телефоні.</li>
+    </ol>
+  </div>
+  <p class="warn">Увага: QR-код містить пароль від мережі. Не надсилай цю сторінку незнайомим людям.</p>
+</main>
+<script>
+const qrArea = document.getElementById('qrArea');
+document.getElementById('showBtn').addEventListener('click', () => {
+  qrArea.style.display = 'block';
+  document.getElementById('status').textContent = 'QR-код готовий. Підключення потрібно підтвердити на телефоні.';
+  qrArea.scrollIntoView({behavior: 'smooth', block: 'center'});
+});
+document.getElementById('settingsBtn').addEventListener('click', () => {
+  document.getElementById('status').textContent = 'Якщо налаштування не відкрилися, відкрий Wi-Fi вручну в налаштуваннях телефона.';
+  window.location.href = 'intent:#Intent;action=android.settings.WIFI_SETTINGS;end';
+});
+</script>
+</body>
+</html>
